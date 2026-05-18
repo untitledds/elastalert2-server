@@ -27,4 +27,5 @@ export interface Config {
     rulesPath: ConfigPath;
     templatesPath: ConfigPath;
     dataPath: ConfigPath;
+    client_type: 'elasticsearch' | 'opensearch';
 }

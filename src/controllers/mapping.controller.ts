@@ -6,8 +6,8 @@ import { getClient } from "../common/elasticsearch_client";
 export class MappingController extends Controller {
     @Get("{index}")
     public async getMapping(@Path("index") index: string): Promise<any> {
-        let client = getClient();
+        const client = getClient();
 
-        return await client.indices.getMapping({index: index});        
+        return await (client as any).indices.getMapping({index: index});        
     }
 }

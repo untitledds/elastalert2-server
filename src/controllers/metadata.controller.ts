@@ -50,10 +50,10 @@ export class MetadataController extends Controller {
         @Query("from") from?: number,
         @Query("size") size?: number,
         @Query("rule_name") rule_name?: string): Promise<any> {
-        let client = getClient();
+        const client = getClient();
 
         try {
-            let resp = await client.search({
+            const resp = await (client as any).search({
                 index: config.get().writeback_index,
                 type: type,
                 body: {
@@ -69,7 +69,7 @@ export class MetadataController extends Controller {
             });
 
             let mapped = <any>resp;
-            mapped.hits.hits = resp.hits.hits.map(h => h._source);
+            mapped.hits.hits = resp.hits.hits.map((h: any) => h._source);
             return mapped.hits;
         }
 

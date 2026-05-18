@@ -33,7 +33,8 @@ const schema = Joi.object().keys({
   'dataPath': Joi.object().keys({
     'relative': Joi.boolean().default(true),
     'path': Joi.string().default('/server_data')
-  }).default()
+  }).default(),
+  'client_type': Joi.string().valid('elasticsearch', 'opensearch').default('elasticsearch')
 }).default();
 
 export default schema;

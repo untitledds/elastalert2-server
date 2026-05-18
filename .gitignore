@@ -1,20 +1,51 @@
-*.orig
-*.iml
-.project
-.idea
-.idea_modules/
-.vscode
+```
+# Dependencies
+node_modules/
 
-dist
-coverage
-node_modules
-server-data
+# Environment
+.env
+.env.local
+.env.*
 
-config/config.dev.json
-npm-debug.log*
-
-logs
+# Logs and temp files
 *.log
-npm-debug.log*
+*.tmp
 
-opt/
+# Editors
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+# Build outputs
+dist/
+build/
+*.min.js
+*.min.css
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+htmlcov/
+.coverage
+*.coverage
+
+# Cache
+.cache/
+.mypy_cache/
+.pytest_cache/
+.nyc_output/
+coverage/
+```

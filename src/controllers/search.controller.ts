@@ -6,10 +6,10 @@ import { getClient } from "../common/elasticsearch_client";
 export class SearchController extends Controller {
     @Post("{index}")
     public async postSearch(@Path("index") index: string, @Body() body?: any): Promise<any> {
-        let client = getClient();
+        const client = getClient();
 
         try {
-            return await client.search({
+            return await (client as any).search({
                 index: index,
                 body: body
             });
