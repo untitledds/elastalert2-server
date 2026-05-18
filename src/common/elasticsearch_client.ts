@@ -1,9 +1,11 @@
-import elasticsearch, { Client } from 'elasticsearch';
+import elasticsearch, { Client as ESClient } from 'elasticsearch';
+import opensearch, { Client as OSClient } from '@opensearch-project/opensearch';
 import config from './config';
 import fs from 'fs';
 
+type AnyClient = ESClient | OSClient;
 
-export function getClient(): Client {
+export function getClient(): AnyClient {
   let scheme = 'http';
   let ssl_body = {
     rejectUnauthorized: false,
@@ -33,10 +35,23 @@ export function getClient(): Client {
     auth = `${config.get().es_username}:${config.get().es_password}@`;
   }
 
-  var client = new elasticsearch.Client({
-    hosts: [ `${scheme}://${auth}${config.get().es_host}:${config.get().es_port}`],
-    ssl: ssl_body
-  });
+  const clientType = config.get().client_type || 'elasticsearch';
 
-  return client;
+  if (clientType === 'opensearch') {
+    const client = new opensearch.Client({
+      node: `${scheme}://${auth}${config.get().es_host}:${config.get().es_port}`,
+      ssl: ssl_body.ca || ssl_body.cert || ssl_body.key ? ssl_body : undefined,
+      auth: (config.get().es_username && config.get().es_password) ? {
+        username: config.get().es_username,
+        password: config.get().es_password
+      } : undefined
+    });
+    return client;
+  } else {
+    const client = new elasticsearch.Client({
+      hosts: [`${scheme}://${auth}${config.get().es_host}:${config.get().es_port}`],
+      ssl: ssl_body
+    });
+    return client;
+  }
 }

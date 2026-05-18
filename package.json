@@ -13,6 +13,7 @@
     "test": "./test"
   },
   "dependencies": {
+    "@opensearch-project/opensearch": "^3.6.0",
     "@tsoa/runtime": "^6.6.0",
     "bunyan": "^1.8.15",
     "cors": "^2.8.5",
